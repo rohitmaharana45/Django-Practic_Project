@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+    <html>
+    <head>
+    <title>Medical Records and Perception</title>
+    <style>
+      body { font-family: Arial; margin: 0; background: #f4f7f6; }
+        .navbar { background: #007bff; padding: 15px 25px; color: white; display: flex; justify-content: space-between; }
+        .navbar a { color: white; text-decoration: none; margin-left: 15px; font-weight: bold; }
+        .box { max-width: 550px; margin: 25px auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        input, select, textarea, button { width: 100%; padding: 10px; margin: 8px 0; border-radius: 5px; border: 1px solid #ccc; box-sizing: border-box; }
+        button { background: #007bff; color: white; border: none; font-weight: bold; cursor: pointer; }
+        button:hover { background: #0056b3; }
+        ul { list-style: none; padding: 0; }
+        li { background: #e9f5ff; padding: 12px; margin-top: 10px; border-radius: 5px; border-left: 4px solid #007bff; }
+        .badge { background: #28a745; color: white; padding: 2px 8px; border-radius: 4px; font-size: 12px; }
+        </style>
+        </head>
+        <body>
+         <div class="navbar">
+        <div><b>City Care Hospital</b></div>
+        <div>
+            <a href="/appointment/">Book Appointment</a>
+            <a href="/records/">Records & Prescriptions</a>
+        </div>
+    </div>
+
+    <div class="box">
+        <h2>Add Prescription / Medical Record</h2>
+        <input type="text" id="patientName" placeholder="Patient Name">
+        <select id="docName">
+            <option>Dr. Sharma (Heart)</option>
+            <option>Dr. Verma (Skin)</option>
+            <option>Dr. Nair (General)</option>
+        </select>
+        <input type="text" id="diagnosis" placeholder="Diagnosis / Lab Report (e.g., Fever, Blood Test)">
+        <textarea id="medicine" rows="3" placeholder="Prescription (e.g., Paracetamol 500mg - Twice a day)"></textarea>
+        <button onclick="addRecord()">Save Record & Prescription</button>
+
+        <h3>Patient Records & Prescriptions</h3>
+        <input type="text" id="searchBox" onkeyup="filterRecords()" placeholder="Search by patient name...">
+        <ul id="recordList">
+            <li>
+                <b>Rohit Maharana</b> - <span class="badge">Dr. Nair (General)</span><br>
+                <small><b>Diagnosis:</b> Seasonal Flu | <b>Date:</b> 2026-11-28</small><br>
+                <b>Rx:</b> Paracetamol 500mg (1-0-1 for 3 days), Cetirizine 10mg (0-0-1)
+            </li>
+        </ul>
+    </div>
+
+    <script>
+        function addRecord() {
+            let name = document.getElementById("patientName").value.trim();
+            let doc = document.getElementById("docName").value;
+            let diag = document.getElementById("diagnosis").value.trim();
+            let med = document.getElementById("medicine").value.trim();
+            let today = new Date().toISOString().split('T')[0];
+
+            if (!name || !diag || !med) {
+                alert("Please fill all fields!");
+                return;
+            }
+
+            let li = document.createElement("li");
+            li.innerHTML = `
+                <b>${name}</b> - <span class="badge">${doc}</span><br>
+                <small><b>Diagnosis:</b> ${diag} | <b>Date:</b> ${today}</small><br>
+                <b>Rx:</b> ${med}
+            `;
+
+            document.getElementById("recordList").prepend(li);
+
+            document.getElementById("patientName").value = "";
+            document.getElementById("diagnosis").value = "";
+            document.getElementById("medicine").value = "";
+            alert("Medical Record & Prescription Added!");
+        }
+
+        function filterRecords() {
+            let query = document.getElementById("searchBox").value.toLowerCase();
+            let items = document.querySelectorAll("#recordList li");
+            items.forEach(item => {
+                item.style.display = item.innerText.toLowerCase().includes(query) ? "" : "none";
+            });
+        }
+    </script>
+
+    </body>
+    </html>

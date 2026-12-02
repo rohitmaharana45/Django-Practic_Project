@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+    <html>
+    <head>
+    <title>location</title>
+    <style>
+    body { font-family: Arial; margin: 0; background: #f4f7f6; }
+        .navbar { background: #007bff; padding: 15px 25px; color: white; display: flex; justify-content: space-between; }
+        .navbar a { color: white; text-decoration: none; margin-left: 15px; font-weight: bold; }
+        .box { max-width: 550px; margin: 25px auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        select { width: 100%; padding: 10px; margin: 10px 0; border-radius: 5px; border: 1px solid #ccc; }
+        .card { background: #e9f5ff; padding: 15px; margin-top: 12px; border-radius: 5px; border-left: 4px solid #007bff; }
+        .emergency { background: #ffe5e5; border-left: 4px solid #dc3545; padding: 10px; margin-top: 15px; border-radius: 5px; color: #a71d2a; font-weight: bold; }
+        </style>
+    </head>
+    <body>
+    <div class="navbar">
+        <div><b>City Care Hospital</b></div>
+        <div>
+            <a href="/appointment/">Book Appointment</a>
+            <a href="/records/">Records & Prescriptions</a>
+            <a href="/location/">Locations</a>
+        </div>
+    </div>
+
+    <div class="box">
+        <h2>Our Clinic Locations</h2>
+        <select id="branchSelect" onchange="showBranch()">
+            <option value="main">Main Branch - Andheri West, Mumbai</option>
+            <option value="south">City Clinic - Dadar, Mumbai</option>
+            <option value="suburb">Care Center - Thane West</option>
+        </select>
+
+        <div class="card" id="branchInfo">
+            <b>Main Branch - Andheri West</b><br><br>
+            <b>Address:</b> 102, Link Road, Andheri West, Mumbai<br>
+            <b>Timings:</b> Mon - Sat (9:00 AM - 9:00 PM)<br>
+            <b>Phone:</b> +91 98765 43210
+        </div>
+
+        <div class="emergency">
+            24/7 Emergency & Ambulance Helpline: 108 / +91 99999 11111
+        </div>
+    </div>
+
+    <script>
+        const branches = {
+            main: {
+                name: "Main Branch - Andheri West",
+                address: "102, Link Road, Andheri West, Mumbai",
+                time: "Mon - Sat (9:00 AM - 9:00 PM)",
+                phone: "+91 98765 43210"
+            },
+            south: {
+                name: "City Clinic - Dadar",
+                address: "45, Station Road, Dadar East, Mumbai",
+                time: "Mon - Sun (10:00 AM - 8:00 PM)",
+                phone: "+91 98765 43211"
+            },
+            suburb: {
+                name: "Care Center - Thane West",
+                address: "12, Ghodbunder Road, Thane West",
+                time: "Mon - Sat (9:30 AM - 8:30 PM)",
+                phone: "+91 98765 43212"
+            }
+        };
+
+        function showBranch() {
+            let key = document.getElementById("branchSelect").value;
+            let b = branches[key];
+            document.getElementById("branchInfo").innerHTML = `
+                <b>${b.name}</b><br><br>
+                <b>Address:</b> ${b.address}<br>
+                <b>Timings:</b> ${b.time}<br>
+                <b>Phone:</b> ${b.phone}
+            `;
+        }
+    </script>
+    </body>
+    </html>

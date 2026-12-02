@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+    <html>
+    <head>
+    <title>Patient Portal</title>
+    <style>
+     body { font-family: Arial; margin: 0; background: #f4f7f6; }
+        .navbar { background: #007bff; padding: 15px 25px; color: white; display: flex; justify-content: space-between; }
+        .navbar a { color: white; text-decoration: none; margin-left: 15px; font-weight: bold; }
+        .box { max-width: 450px; margin: 25px auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        input, select, button { width: 100%; padding: 10px; margin: 8px 0; border-radius: 5px; border: 1px solid #ccc; box-sizing: border-box; }
+        button { background: #007bff; color: white; border: none; font-weight: bold; cursor: pointer; }
+        li { background: #e9f5ff; padding: 10px; margin-top: 8px; border-radius: 5px; }
+    </style>
+    </head>
+    <body>
+    <h1>Doctor Appointment</h1>
+    <input type="text" id="pname" placeholder="Your Name">
+    <select id="doctor">
+          <option>Dr. Sharma (Heart)</option>
+          <option>Dr. Verma (Skin)</option>
+          <option>Dr. Nair (General)</option>
+        </select>
+        <input type="date" id="date">
+        <button onClick="alert('Your Appointment is Submitted')">Book Now</button>
+        </body>
+        </html>
